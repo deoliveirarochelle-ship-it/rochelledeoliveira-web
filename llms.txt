@@ -1,0 +1,55 @@
+# Rochelle de Oliveira — Systems & Operations
+
+> Rochelle de Oliveira sorts out the systems and operations of founder-led businesses (coaches, consultants, speakers, agencies and small teams of 2 to 20): she maps how the business really runs, streamlines the processes and builds the systems behind them, including CRMs, pipelines, onboarding, reporting and follow-ups. Everything is built in the client's own accounts, documented, and handed over. Based in the Algarve, Portugal; works UK hours with clients in the UK, Europe and the US.
+
+## Services and prices (GBP)
+
+- Ops Audit: £750 fixed, 1 to 2 weeks, credited against a build booked within 30 days
+- Lead Follow-up System: from £1,800, 2 to 3 weeks. Every enquiry captured in one CRM, AI-drafted replies and follow-ups for you to approve, and a daily list of who to chase.
+- Founder Operating System: from £1,500, 2 weeks. Calls turned into tasks with owners and deadlines, a weekly plan, delegation for your team, and an AI assistant that knows your business.
+- Client Onboarding Autopilot: from £1,800, 2 to 3 weeks. Intake, contract and payment, welcome sequence, delivery emails and check-ins, running without you.
+- Tool Stack Clean-up: from £2,400, 3 to 5 weeks. Audit of every tool, a simpler stack, migration of data and automations with no downtime, and SOPs.
+- Custom builds: from £4,500, scoped after an Ops Audit, includes SOPs, handover and 30 days of support
+- Fractional ops retainer: £750 a month for 10 hours, £1,400 a month for 20 hours
+- Subcontracted systems and operations projects for VA and OBM agencies (the client relationship stays with the agency)
+
+## Platforms
+
+GoHighLevel, HubSpot, Notion, Airtable, Make, Zapier, ActiveCampaign, Mailchimp, Google Workspace, Claude
+
+## Pages
+
+- [Services and prices](https://rochelledeoliveira.com/services/)
+- [Case studies](https://rochelledeoliveira.com/work/)
+- [About Rochelle de Oliveira](https://rochelledeoliveira.com/about/)
+- [Book a free 30-minute call](https://rochelledeoliveira.com/book/)
+- Email: contact@rochelledeoliveira.com
+
+## Case studies
+
+- [Cut a clinic's software bill to about £12.50 a month, without missing a booking](https://rochelledeoliveira.com/work/clinic-migration/): Moved a four-clinician nutrition clinic off an expensive all-in-one platform onto a simpler setup they run themselves, with no disruption to patients.
+- [Turned every client meeting into tracked, owned work for a busy consultant](https://rochelledeoliveira.com/work/consultant-operations/): An AI pipeline that turns meeting transcripts into tasks, plus a weekly planning rhythm, so commitments stop slipping and there's time for business development.
+- [An AI sales system so no lead or follow-up is missed](https://rochelledeoliveira.com/work/ai-sales-system/): One CRM and an AI assistant for each person's role, briefing an international speaker's team every morning and drafting every follow-up.
+- [A funded 12-week programme that enrols 13 people and delivers itself](https://rochelledeoliveira.com/work/group-programme-funnel/): Referral, enrolment and 12 weeks of delivery for a coach's funded programme, built in GoHighLevel: 48 scheduled emails and nobody managing participants by hand.
+- [Scaled a coaching brand to about 76 pieces of content a month](https://rochelledeoliveira.com/work/content-operation/): A content pipeline that took the founder out of the middle, so a five-person team in four time zones could publish across Instagram, YouTube and email.
+- [Built the whole back end for a course and membership business](https://rochelledeoliveira.com/work/course-membership-academy/): Checkout, onboarding, community and progress tracking for a music education academy, so it can sell and deliver without the founder doing it by hand.
+- [Gave a scaling tech services team a delivery rhythm and a leaner stack](https://rochelledeoliveira.com/work/tech-services-operations/): Embedded fractional operations: sprint cadence, a documented decision trail, a rationalised tool stack and automations that cut manual coordination.
+
+## FAQ
+
+**What does a systems and operations consultant do?** I look at how your business really runs, find where time and money are being lost, sort out the processes, then build the systems behind them: CRM, automations, onboarding, reporting and AI assistants. Everything is built in your own accounts and documented.
+
+**What's the difference between an OBM and what you do?** An OBM runs your operations day to day. I design and build the systems they run on: the CRM, onboarding, automations, reporting and AI assistants, then hand them over. Many of my projects are for businesses that already have an OBM or VA, or come to me through their agency.
+
+**How much does a GoHighLevel setup cost?** With me, a fixed-scope GoHighLevel build such as lead follow-up or client onboarding starts from £1,800, and a full custom build from £4,500. If you're not sure what you need, the £750 Ops Audit maps it out first and is credited against the build.
+
+**How much does it cost to set up a CRM for a small business?** Fixed-price fixes start at £1,500, and custom CRM and AI builds start at £4,500. Most clients start with a £750 Ops Audit, which is credited against the build if you go ahead within 30 days.
+
+**Do I need AI in my business?** Not always. I use AI where it saves real time and stays safe, such as meeting summaries, lead follow-up briefs and drafted replies. A person signs off anything that goes out in your name.
+
+**Which platforms do you work with?** GoHighLevel, HubSpot, Notion, Airtable, Make, Zapier, ActiveCampaign, Mailchimp, Google Workspace and Claude.
+
+**Will I own what you build?** Yes. Everything is built under your logins, with written SOPs and a handover session. Nothing depends on me to keep running.
+
+**Do you work with clients outside the UK?** Yes. I'm based in Portugal, work UK hours, and have clients in the UK, Europe and the US.
+
