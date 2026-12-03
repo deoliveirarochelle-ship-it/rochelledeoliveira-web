@@ -87,7 +87,7 @@ p { margin: 0 0 1em; max-width: var(--measure); }
   background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent;
   padding-bottom: 0.06em;
 }
-.hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 3rem; align-items: center; }
+.hero-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 2.5rem; align-items: center; }
 .hook { font-size: 1.15rem; color: var(--muted); margin-bottom: 0.8rem; }
 .lede { font-size: 1.2rem; line-height: 1.55; }
 .hero-fig { margin: 0; }
