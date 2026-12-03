@@ -11,7 +11,7 @@
 - Tool Stack Clean-up: from £2,400, 3 to 5 weeks. Audit of every tool, a simpler stack, migration of data and automations with no downtime, and SOPs.
 - Custom builds: from £4,500, scoped after an Ops Audit, includes SOPs, handover and 30 days of support
 - Founder Desk (ready-made system): £750 setup, then £49 a month. A short brief in your inbox each morning: who needs a reply, what's due, which leads to chase and what's coming up, with replies drafted for you to check and send.
-- WhatsApp to CRM (ready-made system): £650 setup, then £39 a month. Forward a message, a voice note or a photo of a business card and it lands in your CRM as a contact or a task, with the details filled in.
+- WhatsApp to CRM (ready-made system): £650 setup, then £39 a month. Forward a message, a voice note or a photo of a business card and it lands in your CRM as a contact or a task, with the details filled in. Set up whichever way suits you: share to your own CRM email address, or forward straight to a dedicated CRM number in WhatsApp.
 - Weekly Numbers Page (ready-made system): £550 setup, then £29 a month. One page every Monday showing leads, sales, cash and anything that needs your attention, pulled from the tools you already use.
 - Enquiry Replies (ready-made system): £450 setup, then £29 a month. Standard replies for the enquiries you get most, such as declines, "not right now" and requests for more information, drafted for you to approve before they go.
 - Team Onboarding and Handbook Pack: £1,200. A system map, a guide to each area of the business, written SOPs, a one-week onboarding programme with short quizzes, and a checklist for each new starter.
@@ -28,6 +28,7 @@ GoHighLevel, HubSpot, Salesforce, Pipedrive, Hunter, Calendly, Kajabi, ThriveCar
 
 - [Services and prices](https://rochelledeoliveira.com/services/)
 - [Case studies](https://rochelledeoliveira.com/work/)
+- [FAQs](https://rochelledeoliveira.com/faq/)
 - [About Rochelle de Oliveira](https://rochelledeoliveira.com/about/)
 - [Book a free 30-minute call](https://rochelledeoliveira.com/book/)
 - Email: contact@rochelledeoliveira.com
@@ -55,6 +56,12 @@ GoHighLevel, HubSpot, Salesforce, Pipedrive, Hunter, Calendly, Kajabi, ThriveCar
 **How much does it cost to set up a CRM for a small business?** Fixed-price fixes start at £1,500, and custom CRM and AI builds start at £4,500. Most clients start with a £750 Ops Audit, which is credited against the build if you go ahead within 30 days.
 
 **Do I need AI in my business?** Not always. I use AI where it saves real time and stays safe, such as meeting summaries, lead follow-up briefs and drafted replies. A person signs off anything that goes out in your name.
+
+**What's a ready-made system?** A smaller system I've already built and tested, such as the Founder Desk or WhatsApp to CRM. I set it up in your own accounts and fit it to how you work, so it takes hours rather than weeks and costs less than a custom build.
+
+**What does the monthly fee for a ready-made system cover?** Keeping it running, fixing anything that breaks, and updating it when I improve the system. Some systems use an AI service, which you pay for directly on your own account; for most businesses that's a few pounds a month. If you're on the Standard or Plus care plan, the monthly fees are included.
+
+**What does the systems care plan cover?** Someone keeping an eye on the systems I've built or set up for you: fixing what breaks, making small changes when you need them and keeping your SOPs up to date. Plans start at £150 a month, with a 3-month minimum and then one month's notice.
 
 **Which platforms do you work with?** GoHighLevel, HubSpot, Salesforce, Pipedrive, Hunter, Calendly, Kajabi, ThriveCart, Mighty Networks, ActiveCampaign, Mailchimp, Canva, Tally, Make, Zapier, Google Apps Script, Claude, Meta (Facebook and Instagram) API, Read AI, Notion, Airtable, ClickUp, Trello, Asana, Google Workspace, Slack, WhatsApp, Zoho Mail, Stripe and Wix.
 
