@@ -297,3 +297,13 @@ p { margin: 0 0 1em; max-width: var(--measure); }
 .intro { display: flex; gap: 1.1rem; align-items: flex-start; }
 .avatar { width: 64px; height: 64px; border-radius: 50%; flex: none; margin-top: 0.3rem; box-shadow: 0 0 0 3px #fff, 0 0 0 5px #7aa6ec; }
 @media (max-width: 900px) { .portrait { max-width: 300px; } }
+.pack-wide { margin-top: 1.4rem; background: #fff; border: 1px solid var(--rule); border-radius: 18px; padding: 1.4rem; box-shadow: 0 6px 20px -14px rgba(18,33,61,0.35); }
+.pack-wide h3 { margin-top: 0; }
+.packs.care li .ticks { margin: 0.6rem 0 0; }
+.care-price { margin-top: 0; padding-top: 0; border-top: 0; }
+.packs.care { grid-template-columns: repeat(3, 1fr); }
+.packs.care li ul { list-style: none; margin: 0.8rem 0 0; padding: 0; }
+.packs.care li ul li { background: none; border: 0; box-shadow: none; padding: 0.45rem 0 0.45rem 1.3rem; border-radius: 0; position: relative; display: block; border-top: 1px solid var(--rule); }
+.packs.care li ul li::before { content: ""; position: absolute; left: 0; top: 0.95rem; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--accent, #2a6fdb); }
+@media (max-width: 860px) { .packs.care { grid-template-columns: 1fr; } }
+#care-plan .muted { margin-top: 1.2rem; }
