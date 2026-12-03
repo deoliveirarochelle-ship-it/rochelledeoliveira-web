@@ -311,3 +311,30 @@ p { margin: 0 0 1em; max-width: var(--measure); }
 .pgroup h3 { font-size: 1rem; margin: 0 0 0.5rem; color: var(--muted); font-weight: 600; }
 .platforms .chips li { font-size: 1.02rem; padding: 0.5rem 1rem; background: #fff; box-shadow: 0 4px 14px -10px rgba(18,33,61,0.35); }
 .price-note { font-size: 0.92rem; color: var(--muted); }
+.badge { display: inline-block; align-self: flex-start; font-size: 0.8rem; font-weight: 600; padding: 0.2rem 0.7rem; border-radius: 999px; background: #e8eefc; color: #2b4aa8; margin-bottom: 0.4rem; }
+.badge-ready { background: #e3f4ee; color: #1d6b52; }
+.badge-pack { background: #fbf0e2; color: #8a5517; }
+.badge-custom { background: #f1e8fb; color: #6a3a9e; }
+.works { font-size: 0.92rem !important; color: var(--muted); }
+.works span { font-weight: 600; color: var(--ink); }
+.cat-nav { list-style: none; margin: 1.4rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.cat-nav a { display: inline-block; padding: 0.45rem 0.95rem; border-radius: 999px; background: #fff; border: 1px solid var(--rule); font-weight: 600; font-size: 0.95rem; text-decoration: none; color: var(--ink); box-shadow: 0 4px 14px -10px rgba(18,33,61,0.35); }
+.cat-nav a:hover, .cat-nav a:focus-visible { border-color: var(--accent, #2a6fdb); }
+.start-grid { align-items: start; }
+.start-card { background: #fff; border: 1px solid var(--rule); border-radius: 18px; padding: 1.4rem; box-shadow: 0 6px 20px -14px rgba(18,33,61,0.35); }
+.start-card h3 { margin-top: 0; }
+.note-box { background: var(--grad-soft); border-radius: 18px; padding: 1.4rem 1.6rem; }
+.note-box h3 { margin-top: 0; }
+.sub-h { margin: 1rem 0 0.3rem; font-size: 1.3rem; }
+#support .pack-wide { margin-top: 1.8rem; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.packs.three { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 1000px) { .packs.three { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 760px) { .packs.three { grid-template-columns: 1fr; } }
+section[id] { scroll-margin-top: 90px; }
+.card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin-top: 0.9rem; }
+.card-actions .btn-small { padding: 0.5rem 1rem; font-size: 0.92rem; }
+.cat-cta { margin-top: 1.4rem; color: var(--muted); }
+.centre-actions { margin-top: 1.6rem; }
+.note-box .btn-small { margin-top: 0.4rem; }
