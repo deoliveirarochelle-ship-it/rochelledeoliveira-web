@@ -338,3 +338,9 @@ section[id] { scroll-margin-top: 90px; }
 .cat-cta { margin-top: 1.4rem; color: var(--muted); }
 .centre-actions { margin-top: 1.6rem; }
 .note-box .btn-small { margin-top: 0.4rem; }
+.start-grid { align-items: stretch; }
+.start-card { display: flex; flex-direction: column; }
+.start-card .ticks { margin: 0.4rem 0 1.2rem; }
+.start-card .btn { margin-top: auto; align-self: flex-start; }
+.start-card .badge { margin-bottom: 0.6rem; }
+.two-col.start-grid { grid-template-columns: 1fr 1fr; gap: 1.2rem; } @media (max-width: 760px) { .two-col.start-grid { grid-template-columns: 1fr; } }
