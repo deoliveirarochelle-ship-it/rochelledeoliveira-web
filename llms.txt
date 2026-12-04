@@ -37,7 +37,7 @@ GoHighLevel, HubSpot, Salesforce, Pipedrive, Hunter, Calendly, Kajabi, ThriveCar
 
 ## Case studies
 
-- [Relaunched my own consultancy, with its whole back end, in a few days](https://rochelledeoliveira.com/work/own-business-relaunch/): Tech stack, website, brand, SOPs, client documents, CRM and outreach for my own relaunch, set up and running in a few days using the same process I use with clients.
+- [Relaunched my own consultancy, with its whole back end, in a few days](https://rochelledeoliveira.com/work/own-business-relaunch/): Tech stack, website, ready-made products, lead generation, CRM, outreach and a live revenue dashboard for my own relaunch, built in a few days using the same process I use with clients.
 - [A handbook and onboarding programme so new team members get up to speed fast](https://rochelledeoliveira.com/work/handbook-and-onboarding/): One up-to-date handbook, written processes for each area and a one-week onboarding programme, so new people learn one way of working.
 - [Cut a clinic's software bill to about £12.50 a month, without missing a booking](https://rochelledeoliveira.com/work/clinic-migration/): Moved a four-clinician nutrition clinic off an expensive all-in-one platform onto a simpler setup they run themselves, with no disruption to patients.
 - [Turned every client meeting into tracked, owned work for a busy consultant](https://rochelledeoliveira.com/work/consultant-operations/): An AI pipeline that turns meeting transcripts into tasks, plus a weekly planning rhythm, so commitments stop slipping and there's time for business development.
