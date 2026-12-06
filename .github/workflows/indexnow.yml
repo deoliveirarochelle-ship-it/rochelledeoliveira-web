@@ -1,0 +1,18 @@
+name: IndexNow
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for GitHub Pages to publish
+        run: sleep 90
+      - name: Send sitemap URLs to IndexNow
+        run: |
+          urls=$(grep -o '<loc>[^<]*</loc>' sitemap.xml | sed -e 's/<[^>]*>//g' -e 's/.*/"&"/' | paste -sd, -)
+          body='{"host":"rochelledeoliveira.com","key":"da3008dd6bfc537daa223ec47da24a29","keyLocation":"https://rochelledeoliveira.com/da3008dd6bfc537daa223ec47da24a29.txt","urlList":['"$urls"']}'
+          echo "$body"
+          curl -sS -w "\nHTTP %{http_code}\n" -X POST https://api.indexnow.org/indexnow -H "Content-Type: application/json; charset=utf-8" -d "$body"
