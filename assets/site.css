@@ -387,3 +387,15 @@ section[id] { scroll-margin-top: 90px; }
 .hc-promo .btn { flex-shrink: 0; }
 @media (max-width: 760px) { .hc-promo { flex-direction: column; align-items: flex-start; } }
 .hc-hint { margin: 1.2rem 0 0; color: var(--muted); }
+.fb-scale{display:flex;flex-wrap:wrap;gap:6px}
+.fb-scale label{min-width:2.6rem}
+.fb-perm{flex-direction:column;align-items:stretch}
+.fb-text{display:block;margin:1.1rem 0 0;font-weight:600}
+.fb-text textarea{display:block;width:100%;margin-top:.4rem;padding:.7rem .8rem;border:1px solid var(--line,#d6dbe6);border-radius:12px;font:inherit;font-weight:400;resize:vertical}
+.fb-form fieldset{border-radius:14px;border-color:var(--line,#d6dbe6)}
+.article-meta{color:var(--muted,#5b6478);margin-top:.5rem}
+.article-body p,.article-body li{font-size:1.08rem;line-height:1.7}
+.article-body h2{margin-top:2rem}
+.article-body ul{padding-left:1.2rem}
+.article-origin{color:var(--muted,#5b6478);font-size:.95rem;margin-top:2rem}
+.article-next{margin-top:2rem;padding:1.1rem 1.3rem;border-radius:16px;background:var(--soft,#eef2fb)}
