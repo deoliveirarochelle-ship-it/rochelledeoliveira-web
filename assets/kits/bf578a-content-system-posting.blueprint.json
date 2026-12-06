@@ -1,0 +1,683 @@
+{
+  "name": "Content System: post approved Instagram posts and pull results",
+  "metadata": {
+    "version": 1,
+    "instant": false
+  },
+  "flow": [
+    {
+      "id": 20,
+      "module": "util:SetVariable2",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "name": "run",
+        "value": "{{now}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": -300,
+          "y": 0,
+          "name": "Start"
+        }
+      }
+    },
+    {
+      "id": 21,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "parameters": {},
+      "mapper": null,
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 1,
+              "module": "notion:searchObjects1",
+              "version": 1,
+              "parameters": {},
+              "mapper": {
+                "select": "data_source_item",
+                "data_source": "CHOOSE-YOUR-CONTENT-HUB",
+                "limit": 5,
+                "filter": [
+                  [
+                    {
+                      "a": "Status |&*^%$#@| status",
+                      "o": "select:equals",
+                      "b": "Approved"
+                    },
+                    {
+                      "a": "Platforms |&*^%$#@| multi_select",
+                      "o": "multiselect:contains",
+                      "b": "Instagram"
+                    },
+                    {
+                      "a": "Post date |&*^%$#@| date",
+                      "o": "date:on_or_before",
+                      "b": "{{now}}"
+                    }
+                  ]
+                ]
+              },
+              "metadata": {
+                "designer": {
+                  "x": 300,
+                  "y": 0,
+                  "name": "Find approved Instagram posts that are due"
+                }
+              }
+            },
+            {
+              "id": 40,
+              "module": "canva:makeApiCall",
+              "version": 1,
+              "parameters": {},
+              "mapper": {
+                "url": "/v1/exports",
+                "method": "POST",
+                "headers": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": "{\"design_id\":\"{{get(split(get(split(1.properties_value.`Design link`; \"/design/\"); 2); \"/\"); 1)}}\",\"format\":{\"type\":\"jpg\",\"quality\":95}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 450,
+                  "y": -300,
+                  "name": "Ask Canva to export the design"
+                }
+              },
+              "onerror": [
+                {
+                  "id": 43,
+                  "module": "builtin:Resume",
+                  "version": 1,
+                  "parameters": {},
+                  "mapper": {
+                    "body": {},
+                    "statusCode": 0
+                  },
+                  "metadata": {
+                    "designer": {
+                      "x": 450,
+                      "y": -600
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": 41,
+              "module": "util:FunctionSleep",
+              "version": 1,
+              "parameters": {},
+              "mapper": {
+                "duration": 20
+              },
+              "metadata": {
+                "designer": {
+                  "x": 600,
+                  "y": -300,
+                  "name": "Wait for export"
+                }
+              }
+            },
+            {
+              "id": 42,
+              "module": "canva:makeApiCall",
+              "version": 1,
+              "parameters": {},
+              "mapper": {
+                "url": "/v1/exports/{{ifempty(40.body.job.id; \"none\")}}",
+                "method": "GET"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 750,
+                  "y": -300,
+                  "name": "Get exported slides"
+                }
+              },
+              "onerror": [
+                {
+                  "id": 44,
+                  "module": "builtin:Resume",
+                  "version": 1,
+                  "parameters": {},
+                  "mapper": {
+                    "body": {},
+                    "statusCode": 0
+                  },
+                  "metadata": {
+                    "designer": {
+                      "x": 750,
+                      "y": -600
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": 2,
+              "module": "builtin:BasicFeeder",
+              "version": 1,
+              "parameters": {},
+              "mapper": {
+                "array": "{{if(length(1.properties_value.Slides) > 0; 1.properties_value.Slides; if(length(remove(split(join(map(1.properties_value.`Image links`; \"plain_text\"); \"\"); newline); \"\")) > 0; remove(split(join(map(1.properties_value.`Image links`; \"plain_text\"); \"\"); newline); \"\"); 42.body.job.urls))}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 600,
+                  "y": 0,
+                  "name": "Each image"
+                }
+              }
+            },
+            {
+              "id": 3,
+              "module": "builtin:BasicAggregator",
+              "version": 1,
+              "parameters": {
+                "feeder": 2
+              },
+              "mapper": {
+                "media_type": "IMAGE",
+                "image_url": "{{ifempty(ifempty(2.file.url; 2.external.url); trim(2.value))}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": 0,
+                  "name": "Build image list"
+                }
+              }
+            },
+            {
+              "id": 9,
+              "module": "builtin:BasicRouter",
+              "version": 1,
+              "parameters": {},
+              "mapper": null,
+              "metadata": {
+                "designer": {
+                  "x": 1200,
+                  "y": 0,
+                  "name": "Carousel or single image"
+                }
+              },
+              "routes": [
+                {
+                  "flow": [
+                    {
+                      "id": 4,
+                      "module": "instagram-business:CreateCarouselPhoto",
+                      "version": 1,
+                      "parameters": {},
+                      "filter": {
+                        "name": "Carousel (2 to 10 images)",
+                        "conditions": [
+                          [
+                            {
+                              "a": "{{length(3.array)}}",
+                              "o": "number:greaterorequal",
+                              "b": "2"
+                            },
+                            {
+                              "a": "{{1.id}}",
+                              "o": "exist"
+                            }
+                          ]
+                        ]
+                      },
+                      "mapper": {
+                        "accountId": "",
+                        "files": "{{3.array}}",
+                        "caption": "{{join(map(1.properties_value.Caption; \"plain_text\"); \"\")}}"
+                      },
+                      "onerror": [
+                        {
+                          "id": 7,
+                          "module": "notion:updateADatabaseItem",
+                          "version": 1,
+                          "parameters": {},
+                          "mapper": {
+                            "updateBy": "data_source",
+                            "select": "map",
+                            "data_source": "{{1.parent.data_source_id}}",
+                            "page": "{{1.id}}",
+                            "fields": [
+                              {
+                                "key": "Status",
+                                "type": "status",
+                                "value": "Failed"
+                              },
+                              {
+                                "key": "Automation note",
+                                "type": "rich_text",
+                                "value": "Instagram post failed {{formatDate(now; \"D MMM HH:mm\")}}: {{4.error.message}}"
+                              }
+                            ]
+                          },
+                          "metadata": {
+                            "designer": {
+                              "x": 1500,
+                              "y": 300,
+                              "name": "Mark as Failed"
+                            }
+                          }
+                        },
+                        {
+                          "id": 8,
+                          "module": "builtin:Ignore",
+                          "version": 1,
+                          "parameters": {},
+                          "mapper": {},
+                          "metadata": {
+                            "designer": {
+                              "x": 1800,
+                              "y": 300
+                            }
+                          }
+                        }
+                      ],
+                      "metadata": {
+                        "designer": {
+                          "x": 1500,
+                          "y": 0,
+                          "name": "Post carousel"
+                        }
+                      }
+                    },
+                    {
+                      "id": 5,
+                      "module": "instagram-business:GetMedia",
+                      "version": 1,
+                      "parameters": {},
+                      "mapper": {
+                        "id": "{{4.id}}"
+                      },
+                      "metadata": {
+                        "designer": {
+                          "x": 1800,
+                          "y": 0,
+                          "name": "Get post link"
+                        }
+                      }
+                    },
+                    {
+                      "id": 6,
+                      "module": "notion:updateADatabaseItem",
+                      "version": 1,
+                      "parameters": {},
+                      "mapper": {
+                        "updateBy": "data_source",
+                        "select": "map",
+                        "data_source": "{{1.parent.data_source_id}}",
+                        "page": "{{1.id}}",
+                        "fields": [
+                          {
+                            "key": "Status",
+                            "type": "status",
+                            "value": "Posted"
+                          },
+                          {
+                            "key": "Live link",
+                            "type": "url",
+                            "value": "{{5.permalink}}"
+                          },
+                          {
+                            "key": "Post ID",
+                            "type": "rich_text",
+                            "value": "{{4.id}}"
+                          },
+                          {
+                            "key": "Posted date",
+                            "type": "date",
+                            "date": {
+                              "start": "{{now}}",
+                              "includeTime": true
+                            }
+                          }
+                        ]
+                      },
+                      "metadata": {
+                        "designer": {
+                          "x": 2100,
+                          "y": 0,
+                          "name": "Mark as Posted"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "flow": [
+                    {
+                      "id": 10,
+                      "module": "instagram-business:CreatePostPhoto",
+                      "version": 1,
+                      "parameters": {},
+                      "filter": {
+                        "name": "Single image",
+                        "conditions": [
+                          [
+                            {
+                              "a": "{{length(3.array)}}",
+                              "o": "number:equal",
+                              "b": "1"
+                            },
+                            {
+                              "a": "{{1.id}}",
+                              "o": "exist"
+                            }
+                          ]
+                        ]
+                      },
+                      "mapper": {
+                        "accountId": "",
+                        "image_url": "{{first(map(3.array; \"image_url\"))}}",
+                        "caption": "{{join(map(1.properties_value.Caption; \"plain_text\"); \"\")}}"
+                      },
+                      "onerror": [
+                        {
+                          "id": 13,
+                          "module": "notion:updateADatabaseItem",
+                          "version": 1,
+                          "parameters": {},
+                          "mapper": {
+                            "updateBy": "data_source",
+                            "select": "map",
+                            "data_source": "{{1.parent.data_source_id}}",
+                            "page": "{{1.id}}",
+                            "fields": [
+                              {
+                                "key": "Status",
+                                "type": "status",
+                                "value": "Failed"
+                              },
+                              {
+                                "key": "Automation note",
+                                "type": "rich_text",
+                                "value": "Instagram post failed {{formatDate(now; \"D MMM HH:mm\")}}: {{10.error.message}}"
+                              }
+                            ]
+                          },
+                          "metadata": {
+                            "designer": {
+                              "x": 1500,
+                              "y": 900,
+                              "name": "Mark as Failed"
+                            }
+                          }
+                        },
+                        {
+                          "id": 14,
+                          "module": "builtin:Ignore",
+                          "version": 1,
+                          "parameters": {},
+                          "mapper": {},
+                          "metadata": {
+                            "designer": {
+                              "x": 1800,
+                              "y": 900
+                            }
+                          }
+                        }
+                      ],
+                      "metadata": {
+                        "designer": {
+                          "x": 1500,
+                          "y": 600,
+                          "name": "Post single image"
+                        }
+                      }
+                    },
+                    {
+                      "id": 11,
+                      "module": "instagram-business:GetMedia",
+                      "version": 1,
+                      "parameters": {},
+                      "mapper": {
+                        "id": "{{10.id}}"
+                      },
+                      "metadata": {
+                        "designer": {
+                          "x": 1800,
+                          "y": 600,
+                          "name": "Get post link"
+                        }
+                      }
+                    },
+                    {
+                      "id": 12,
+                      "module": "notion:updateADatabaseItem",
+                      "version": 1,
+                      "parameters": {},
+                      "mapper": {
+                        "updateBy": "data_source",
+                        "select": "map",
+                        "data_source": "{{1.parent.data_source_id}}",
+                        "page": "{{1.id}}",
+                        "fields": [
+                          {
+                            "key": "Status",
+                            "type": "status",
+                            "value": "Posted"
+                          },
+                          {
+                            "key": "Live link",
+                            "type": "url",
+                            "value": "{{11.permalink}}"
+                          },
+                          {
+                            "key": "Post ID",
+                            "type": "rich_text",
+                            "value": "{{10.id}}"
+                          },
+                          {
+                            "key": "Posted date",
+                            "type": "date",
+                            "date": {
+                              "start": "{{now}}",
+                              "includeTime": true
+                            }
+                          }
+                        ]
+                      },
+                      "metadata": {
+                        "designer": {
+                          "x": 2100,
+                          "y": 600,
+                          "name": "Mark as Posted"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 30,
+              "module": "notion:searchObjects1",
+              "version": 1,
+              "parameters": {},
+              "mapper": {
+                "select": "data_source_item",
+                "data_source": "CHOOSE-YOUR-CONTENT-HUB",
+                "limit": 20,
+                "filter": [
+                  [
+                    {
+                      "a": "Status |&*^%$#@| status",
+                      "o": "select:equals",
+                      "b": "Posted"
+                    },
+                    {
+                      "a": "Platforms |&*^%$#@| multi_select",
+                      "o": "multiselect:contains",
+                      "b": "Instagram"
+                    },
+                    {
+                      "a": "Post ID |&*^%$#@| rich_text",
+                      "o": "text:is_not_empty",
+                      "b": true
+                    },
+                    {
+                      "a": "Posted date |&*^%$#@| date",
+                      "o": "date:on_or_after",
+                      "b": "{{addDays(now; -14)}}"
+                    }
+                  ]
+                ]
+              },
+              "metadata": {
+                "designer": {
+                  "x": 300,
+                  "y": 1300,
+                  "name": "Find Instagram posts from the last 14 days"
+                }
+              }
+            },
+            {
+              "id": 31,
+              "module": "instagram-business:GetMediaInsights",
+              "version": 1,
+              "parameters": {},
+              "mapper": {
+                "id": "{{join(map(30.properties_value.`Post ID`; \"plain_text\"); \"\")}}",
+                "metrics": [
+                  "reach",
+                  "likes",
+                  "comments",
+                  "saved",
+                  "shares"
+                ]
+              },
+              "onerror": [
+                {
+                  "id": 34,
+                  "module": "builtin:Ignore",
+                  "version": 1,
+                  "parameters": {},
+                  "mapper": {},
+                  "metadata": {
+                    "designer": {
+                      "x": 600,
+                      "y": 1600
+                    }
+                  }
+                }
+              ],
+              "metadata": {
+                "designer": {
+                  "x": 600,
+                  "y": 1300,
+                  "name": "Get results"
+                }
+              }
+            },
+            {
+              "id": 32,
+              "module": "builtin:BasicAggregator",
+              "version": 1,
+              "parameters": {
+                "feeder": 31
+              },
+              "mapper": {
+                "name": "{{31.name}}",
+                "value": "{{first(map(31.values; \"value\"))}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": 1300,
+                  "name": "Collect results"
+                }
+              }
+            },
+            {
+              "id": 33,
+              "module": "notion:updateADatabaseItem",
+              "version": 1,
+              "parameters": {},
+              "mapper": {
+                "updateBy": "data_source",
+                "select": "map",
+                "data_source": "{{30.parent.data_source_id}}",
+                "page": "{{30.id}}",
+                "fields": [
+                  {
+                    "key": "Reach",
+                    "type": "number",
+                    "value": "{{first(map(32.array; \"value\"; \"name\"; \"reach\"))}}"
+                  },
+                  {
+                    "key": "Likes",
+                    "type": "number",
+                    "value": "{{first(map(32.array; \"value\"; \"name\"; \"likes\"))}}"
+                  },
+                  {
+                    "key": "Comments",
+                    "type": "number",
+                    "value": "{{first(map(32.array; \"value\"; \"name\"; \"comments\"))}}"
+                  },
+                  {
+                    "key": "Saves",
+                    "type": "number",
+                    "value": "{{first(map(32.array; \"value\"; \"name\"; \"saved\"))}}"
+                  },
+                  {
+                    "key": "Shares",
+                    "type": "number",
+                    "value": "{{first(map(32.array; \"value\"; \"name\"; \"shares\"))}}"
+                  },
+                  {
+                    "key": "Results updated",
+                    "type": "date",
+                    "date": {
+                      "start": "{{now}}",
+                      "includeTime": true
+                    }
+                  }
+                ]
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1200,
+                  "y": 1300,
+                  "name": "Write results"
+                }
+              },
+              "filter": {
+                "name": "Got results",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{length(32.array)}}",
+                      "o": "number:greaterorequal",
+                      "b": "1"
+                    }
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

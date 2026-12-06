@@ -1,0 +1,172 @@
+{
+  "name": "Content System: email me posts to approve",
+  "metadata": {
+    "version": 1,
+    "instant": false
+  },
+  "flow": [
+    {
+      "id": 1,
+      "module": "notion:searchObjects1",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "select": "data_source_item",
+        "data_source": "CHOOSE-YOUR-CONTENT-HUB",
+        "limit": 20,
+        "filter": [
+          [
+            {
+              "a": "Status |&*^%$#@| status",
+              "o": "select:equals",
+              "b": "Review"
+            },
+            {
+              "a": "Approval email sent |&*^%$#@| checkbox",
+              "o": "checkbox:equals",
+              "b": false
+            }
+          ]
+        ],
+        "sorts": [
+          {
+            "select": "property",
+            "property": "Post date",
+            "direction": "ascending"
+          }
+        ]
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0,
+          "name": "Find posts waiting for approval"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "notion:updateADatabaseItem",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "updateBy": "data_source",
+        "select": "map",
+        "data_source": "{{1.parent.data_source_id}}",
+        "page": "{{1.id}}",
+        "fields": [
+          {
+            "key": "Approval email sent",
+            "type": "checkbox",
+            "value": true
+          }
+        ]
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0,
+          "name": "Tick 'Approval email sent'"
+        }
+      },
+      "filter": {
+        "name": "Found a post",
+        "conditions": [
+          [
+            {
+              "a": "{{1.id}}",
+              "o": "exist"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "module": "builtin:BasicAggregator",
+      "version": 1,
+      "parameters": {
+        "feeder": 1
+      },
+      "mapper": {
+        "line": "<p style=\"margin:0 0 14px 0\"><b>{{ifempty(formatDate(1.properties_value.`Post date`.start; \"ddd D MMM\"); \"No date yet\")}}</b>: <a href=\"{{1.url}}\">{{join(map(1.properties_value.Title; \"plain_text\"); \"\")}}</a></p>"
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0,
+          "name": "List them"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "module": "google-email:makeAnApiCall",
+      "version": 4,
+      "parameters": {},
+      "filter": {
+        "name": "Only if there's something new",
+        "conditions": [
+          [
+            {
+              "a": "{{length(3.array)}}",
+              "o": "number:greaterorequal",
+              "b": "1"
+            }
+          ]
+        ]
+      },
+      "mapper": {
+        "url": "/v1/users/me/profile",
+        "method": "GET"
+      },
+      "metadata": {
+        "designer": {
+          "x": 900,
+          "y": 0,
+          "name": "Find my email address"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "module": "util:ComposeTransformer",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "value": "To: {{6.body.emailAddress}}\nSubject: Ready for approval: {{length(3.array)}} {{if(length(3.array) = 1; \"post\"; \"posts\")}}\nMIME-Version: 1.0\nContent-Type: text/html; charset=UTF-8\n\n<div style=\"font-family:Arial,sans-serif;font-size:15px;color:#12213d;line-height:1.5\"><p>Hi,</p><p>These are ready for you to check:</p>{{join(map(3.array; \"line\"); \"\")}}<p>Open each one, check the images and the caption, then set <b>Status</b> to <b>Approved</b>. Approved Instagram posts go out at 12:05 on their post date.</p><p style=\"color:#5d6a82;font-size:13px\">Sent by your Content System in Make.</p></div>"
+      },
+      "metadata": {
+        "designer": {
+          "x": 1200,
+          "y": 0,
+          "name": "Write the email"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "module": "google-email:makeAnApiCall",
+      "version": 4,
+      "parameters": {},
+      "mapper": {
+        "url": "/v1/users/me/messages/send",
+        "method": "POST",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": "{\"raw\": \"{{replace(replace(replace(base64(5.value); \"+\"; \"-\"); \"/\"; \"_\"); \"=\"; \"\")}}\"}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 1500,
+          "y": 0,
+          "name": "Email me"
+        }
+      }
+    }
+  ]
+}
