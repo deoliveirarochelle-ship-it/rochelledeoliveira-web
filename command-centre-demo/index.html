@@ -343,7 +343,7 @@ function freeMins(){
 }
 
 function nav(){
- const G=[['',[['today','Today'],['journey','Lead to signed client']]],['Your business',[['inbox','Replies to approve',msgs.filter(m=>!m.st).length],['pipeline','Pipeline'],['money','Money']]],['Your time',[['meetings','Meetings'],['review','Approve tasks',review().length],['tasks','All tasks'],['plan','Plan my week'],['load','Workload check']]],['First drafts',[['brand','Templates and brand']]]];
+ const G=[['',[['today','Today'],['journey','Lead to signed client']]],['Your business',[['inbox','Replies to approve',msgs.filter(m=>!m.st).length],['pipeline','Pipeline'],['money','Money']]],['Your time (add-on)',[['meetings','Meetings'],['review','Approve tasks',review().length],['tasks','All tasks'],['plan','Plan my week'],['load','Workload check']]],['First drafts',[['brand','Templates and brand']]]];
  q('nav').innerHTML=G.map(([g,items])=>(g?`<h6>${g}</h6>`:'')+items.map(([k,l,n])=>`<button data-p="${k}" class="${S.page===k?'on':''}"><span>${l}</span>${n?`<em>${n}</em>`:''}</button>`).join('')).join('');
 }
 const owed=()=>invoices.filter(i=>i.st==='overdue').reduce((a,i)=>a+i.amt,0);
@@ -367,6 +367,11 @@ today(){
   <button class="tile" data-p="pipeline"><span>Pipeline <i class="half biz">Business</i></span><b>${gbp(deals.filter(d=>d.stage<4).reduce((a,d)=>a+d.val,0))}</b><small>${deals.filter(d=>d.stage<4).length} open deals</small></button>
   <button class="tile" data-p="journey"><span>Harbour Dental</span><b>Step ${jstep()+1} of 7</b><small>follow the whole journey</small></button>
  </div>
+ <div class="grid2" style="margin-bottom:28px">
+  <section class="card"><h3>Replies waiting for you</h3><ul class="list">${msgs.filter(m=>!m.st).slice(0,3).map(m=>`<li><button class="t" data-p="inbox"><b>${esc(m.from)} · ${esc(m.co)}</b><small>${esc(m.text.slice(0,80))}${m.text.length>80?'…':''}</small></button><span class="ch ${m.ch}">${esc(m.chl.split(' ·')[0])}</span></li>`).join('')||'<li class="muted">All replied.</li>'}</ul><button class="btn sm" data-p="inbox" style="margin-top:12px">Open replies</button></section>
+  <section class="card"><h3>Money to chase</h3><ul class="list">${invoices.filter(i=>i.st==='overdue'||i.st==='approve').map(i=>`<li><div><b>${esc(i.co)}</b><br><small>${esc(i.note)}</small></div><b>${gbp(i.amt)}</b></li>`).join('')||'<li class="muted">Nothing overdue.</li>'}</ul><button class="btn sm ghost" data-p="money" style="margin-top:12px">Open money</button></section>
+ </div>
+ <div class="row" style="justify-content:space-between;margin-bottom:12px"><h2>Your time <span class="chip deep" style="vertical-align:middle">Add-on</span></h2><small class="muted">Tasks from your calls, first drafts and a planned week.</small></div>
  <section class="brief"><h2>${dur(workMins)} of work fits around today's calls. Start with ${esc(next?next.label:'your first task')} at ${next?h(next.s):''}.</h2>
  <p>${review().length?`I pulled ${review().length} tasks from the Harbour Dental call that need your OK. `:'Every task is approved. '}The workshop deck, proposal and contract can be started for you from your templates. ${over?`This week is ${dur(over)} over what fits, so I've suggested what to move.`:'Everything fits this week.'}</p>
  <div class="row" style="margin-top:16px">${review().length?`<button class="btn" data-p="review">Approve ${review().length} tasks</button>`:''}<button class="btn ghost" data-p="plan">See my week</button></div></section>
