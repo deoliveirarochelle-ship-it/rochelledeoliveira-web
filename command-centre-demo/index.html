@@ -200,8 +200,9 @@ textarea{width:100%;min-height:200px;border:1px solid var(--line);border-radius:
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{text-align:left;padding:9px 6px;border-top:1px solid var(--line)}
 th{font-size:12px;color:var(--muted);font-weight:700;border-top:0}
-@media(max-width:1000px){.grid2,.meet{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:800px){.shell{grid-template-columns:minmax(0,1fr)}.side{position:static;height:auto;padding:14px}.side nav{display:flex;overflow-x:auto}.side nav button{white-space:nowrap;flex:none}.side nav h6{display:none}.side-foot{display:none}h1{font-size:26px}}
+.planw{grid-template-columns:minmax(0,1fr) 280px}
+@media(max-width:1000px){.grid2.planw{grid-template-columns:minmax(0,1fr)}.grid2,.meet{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.shell{grid-template-columns:minmax(0,1fr);align-content:start}.side{position:static;height:auto;padding:14px}.side nav{display:flex;overflow-x:auto}.side nav button{white-space:nowrap;flex:none}.side nav h6{display:none}.side-foot{display:none}h1{font-size:26px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -453,7 +454,7 @@ plan(){
  };
  return `<div class="head"><div><h1>Plan my week</h1><p>Dashed blocks are suggested work sessions, fitted into your free time around calls and your rules. Click one to see its starting point. Book them and they appear in Google Calendar.</p></div>
  <div class="row"><button class="btn ghost" id="replan">Re-plan</button><button class="btn ${S.booked?'ok':''}" id="book">${S.booked?'Booked in Google Calendar':'Book '+P.out.length+' sessions'}</button></div></div>
- <div class="grid2" style="grid-template-columns:minmax(0,1fr) 280px">
+ <div class="grid2 planw">
  <div class="wkwrap"><div class="week"><div></div>${DAYS.map((d,i)=>`<div class="wh ${i===TODAY?'today':''}">${d}${i===TODAY?' · today':''}</div>`).join('')}
  <div class="hours">${Array.from({length:10},(_,i)=>`<div>${8+i}:00</div>`).join('')}</div>${DAYS.map((_,d)=>col(d)).join('')}</div></div>
  <aside class="stack"><section class="card rules"><h3>Your rules</h3>
