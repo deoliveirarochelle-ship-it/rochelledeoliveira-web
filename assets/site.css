@@ -429,3 +429,8 @@ section[id] { scroll-margin-top: 90px; }
 .link-btn:hover { border-color: #2f6fe4; }
 .link-btn-main { background: linear-gradient(100deg, #2f6fe4, #22a9d6 35%, #8a7bf0 65%, #ec8fb4 85%, #f4b46a); border: 0; color: #fff; }
 .link-btn-main span { color: rgba(255,255,255,0.92); }
+/* Command Centre band and new service cards (Dec 2026) */
+.cc-shot { display: block; border-radius: 18px; overflow: hidden; border: 1px solid var(--rule); box-shadow: 0 10px 30px -18px rgba(18,33,61,0.45); }
+.cc-shot img { display: block; width: 100%; height: auto; }
+.care-after { font-size: 0.9rem; margin-top: auto; padding-top: 0.8rem; }
+.packs.start-three .card-actions { margin-top: auto; padding-top: 0.8rem; }
