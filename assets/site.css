@@ -434,3 +434,17 @@ section[id] { scroll-margin-top: 90px; }
 .cc-shot img { display: block; width: 100%; height: auto; }
 .care-after { font-size: 0.9rem; margin-top: auto; padding-top: 0.8rem; }
 .packs.start-three .card-actions { margin-top: auto; padding-top: 0.8rem; }
+.hc-quiz { max-width: 640px; margin: 0 auto; padding: 1.8rem; border: 1px solid var(--rule); border-radius: 24px; background: #fff; }
+.hc-meter { height: 8px; border-radius: 999px; background: var(--alt); overflow: hidden; margin: 0 0 1.2rem; }
+.hc-meter span { display: block; height: 100%; width: 0; background: var(--grad); border-radius: 999px; transition: width .25s ease; }
+.hc-step { color: var(--muted); font-size: .95rem; margin: 0 0 .2rem; }
+.hc-area-name { color: var(--blue); font-weight: 700; font-size: .9rem; text-transform: uppercase; letter-spacing: .04em; margin: 0 0 .6rem; }
+.hc-question { font-size: clamp(1.35rem, 3vw, 1.7rem); line-height: 1.3; margin: 0 0 1.5rem; min-height: 3.4em; outline: none; }
+.hc-choices { display: grid; gap: .7rem; }
+.hc-choice { font: inherit; font-weight: 600; font-size: 1.05rem; text-align: left; padding: .95rem 1.2rem; border: 1px solid var(--rule); border-radius: 16px; background: var(--alt); color: var(--ink); cursor: pointer; transition: border-color .15s, background .15s; }
+@media (hover: hover) { .hc-choice:hover { border-color: var(--blue); } }
+.hc-choice:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.hc-choice.is-picked { background: var(--blue); border-color: var(--blue); color: #fff; }
+.hc-back { font: inherit; background: none; border: 0; padding: .4rem 0; margin-top: 1rem; color: var(--muted); cursor: pointer; text-decoration: underline; }
+.hc-result .hc-capture { margin: 0 0 1.5rem; }
+@media (max-width: 640px) { .hc-quiz { padding: 1.3rem; } .hc-question { min-height: 0; } }

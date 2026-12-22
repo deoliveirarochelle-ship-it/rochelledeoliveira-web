@@ -22,9 +22,9 @@
     box.setAttribute("aria-label", "Free health check");
     box.innerHTML =
       '<button class="hc-nudge-x" type="button" aria-label="Close">&times;</button>' +
-      '<p class="hc-nudge-eyebrow">Free · 5 minutes</p>' +
+      '<p class="hc-nudge-eyebrow">Free · 2 minutes</p>' +
       '<p class="hc-nudge-title">How well does your business run without you?</p>' +
-      '<p class="hc-nudge-text">Answer 20 quick questions and get a score across five areas, plus what to fix first.</p>' +
+      '<p class="hc-nudge-text">Ten quick questions. See your score straight away, plus what to fix first.</p>' +
       '<a class="btn hc-nudge-btn" href="/health-check/">Take the health check</a>';
     document.body.appendChild(box);
     requestAnimationFrame(function () { requestAnimationFrame(function () { box.classList.add("is-in"); }); });
