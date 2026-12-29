@@ -448,3 +448,14 @@ section[id] { scroll-margin-top: 90px; }
 .hc-back { font: inherit; background: none; border: 0; padding: .4rem 0; margin-top: 1rem; color: var(--muted); cursor: pointer; text-decoration: underline; }
 .hc-result .hc-capture { margin: 0 0 1.5rem; }
 @media (max-width: 640px) { .hc-quiz { padding: 1.3rem; } .hc-question { min-height: 0; } }
+
+/* Health check: keep the first question and its three answers on the first screen */
+.hc-head { padding: clamp(1.2rem, 3vw, 1.8rem) 0 .4rem; }
+.hc-head h1 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: .4em; }
+.hc-head .lede { font-size: 1.05rem; margin-bottom: 0; }
+.hc-band { padding: 1.1rem 0 clamp(2.5rem, 6vw, 4.5rem); }
+.hc-band .hc-quiz { padding: 1.3rem 1.5rem; }
+.hc-band .hc-question { min-height: 2.6em; margin-bottom: 1rem; font-size: clamp(1.25rem, 2.6vw, 1.5rem); }
+.hc-band .hc-choices { gap: .5rem; }
+.hc-band .hc-choice { padding: .75rem 1.1rem; }
+@media (max-width: 640px) { .hc-band .hc-question { min-height: 0; } .hc-band .hc-choices { grid-template-columns: repeat(3, 1fr); } .hc-band .hc-choice { text-align: center; padding: .9rem .3rem; font-size: 1rem; } }

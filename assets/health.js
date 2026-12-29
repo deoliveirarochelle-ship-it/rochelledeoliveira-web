@@ -7,6 +7,18 @@
   var areaById = {}; HC.areas.forEach(function (a) { areaById[a.id] = a; });
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 
+  // Counts starts and finishes: loads a small page in a hidden frame, so Cloudflare logs the view.
+  // Once each per page load. No answers are sent.
+  var counted = {};
+  function count(name) {
+    if (counted[name]) return;
+    counted[name] = true;
+    var f = document.createElement('iframe');
+    f.src = '/health-check/' + name + '/'; f.title = ''; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true');
+    f.style.cssText = 'position:absolute;width:1px;height:1px;border:0;opacity:0;pointer-events:none';
+    document.body.appendChild(f);
+  }
+
   function show(focus) {
     stepEl.textContent = 'Question ' + (i + 1) + ' of ' + N;
     areaEl.textContent = areaById[Q[i].area].name;
@@ -18,7 +30,7 @@
   }
   quiz.addEventListener('click', function (ev) {
     var b = ev.target.closest('.hc-choice');
-    if (b) { answers[i] = +b.dataset.v; if (i < N - 1) { i++; show(true); } else { finish(); } return; }
+    if (b) { count('started'); answers[i] = +b.dataset.v; if (i < N - 1) { i++; show(true); } else { finish(); } return; }
     if (ev.target === back && i > 0) { i--; show(true); }
   });
 
@@ -26,6 +38,7 @@
   // the same scale as the follow-up emails and overall bands.
   var result;
   function finish() {
+    count('finished');
     var scores = HC.areas.map(function () { return 0; }), total = 0;
     Q.forEach(function (q, k) { var ai = HC.areas.indexOf(areaById[q.area]); scores[ai] += answers[k] * 2; total += answers[k] * 2; });
     var lowest = 0; scores.forEach(function (s, k) { if (s < scores[lowest]) lowest = k; });
