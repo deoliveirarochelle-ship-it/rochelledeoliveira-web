@@ -24,7 +24,7 @@
 
 ## Platforms
 
-GoHighLevel, HubSpot, Salesforce, Pipedrive, Hunter, Calendly, Kajabi, ThriveCart, Mighty Networks, ActiveCampaign, Mailchimp, Canva, Tally, Make, Zapier, Google Apps Script, Claude, Meta (Facebook and Instagram) API, Read AI, Notion, Airtable, ClickUp, Trello, Asana, Google Workspace, Slack, WhatsApp, Zoho Mail, Stripe, Wix
+GoHighLevel, HubSpot, Zoho CRM, Salesforce, Pipedrive, Hunter, Calendly, Kajabi, ThriveCart, Mighty Networks, ActiveCampaign, Mailchimp, MailerLite, Klaviyo, Canva, Tally, Make, Zapier, Google Apps Script, Claude, Meta (Facebook and Instagram) API, Read AI, Notion, Airtable, ClickUp, Monday.com, Trello, Asana, Google Workspace, Slack, WhatsApp, Zoho Mail, Stripe, Xero, Wix, WordPress
 
 ## Pages
 
@@ -39,6 +39,7 @@ GoHighLevel, HubSpot, Salesforce, Pipedrive, Hunter, Calendly, Kajabi, ThriveCar
 
 ## Case studies
 
+- [Built and ran the contact database behind a global project for just over two years](https://rochelledeoliveira.com/work/global-contact-database/): I led the data work on a client project for an international organisation: built the HubSpot database, worked with each team on how data was collected and tagged, and kept it in sync with Mailchimp to reach thousands of contacts worldwide.
 - [Relaunched my own consultancy, with its whole back end, in a few days](https://rochelledeoliveira.com/work/own-business-relaunch/): Tech stack, website, ready-made products, lead generation, CRM, outreach and a live revenue dashboard for my own relaunch, built in a few days using the same process I use with clients.
 - [A handbook and onboarding programme so new team members get up to speed fast](https://rochelledeoliveira.com/work/handbook-and-onboarding/): One up-to-date handbook, written processes for each area and a one-week onboarding programme, so new people learn one way of working.
 - [Cut a clinic's software bill to about £12.50 a month, without missing a booking](https://rochelledeoliveira.com/work/clinic-migration/): Moved a four-clinician nutrition clinic off an expensive all-in-one platform onto a simpler setup they run themselves, with no disruption to patients.
@@ -75,7 +76,7 @@ GoHighLevel, HubSpot, Salesforce, Pipedrive, Hunter, Calendly, Kajabi, ThriveCar
 
 **What does the systems care plan cover?** Someone keeping an eye on the systems I've built or set up for you: fixing what breaks, making small changes when you need them and keeping your SOPs up to date. Plans start at £150 a month, with a 3-month minimum and then one month's notice.
 
-**Which platforms do you work with?** GoHighLevel, HubSpot, Salesforce, Pipedrive, Hunter, Calendly, Kajabi, ThriveCart, Mighty Networks, ActiveCampaign, Mailchimp, Canva, Tally, Make, Zapier, Google Apps Script, Claude, Meta (Facebook and Instagram) API, Read AI, Notion, Airtable, ClickUp, Trello, Asana, Google Workspace, Slack, WhatsApp, Zoho Mail, Stripe and Wix.
+**Which platforms do you work with?** I've used GoHighLevel, HubSpot, Zoho CRM, Salesforce, Pipedrive, Hunter, Calendly, Kajabi, ThriveCart, Mighty Networks, ActiveCampaign, Mailchimp, MailerLite, Klaviyo, Canva, Tally, Make, Zapier, Google Apps Script, Claude, Meta (Facebook and Instagram) API, Read AI, Notion, Airtable, ClickUp, Monday.com, Trello, Asana, Google Workspace, Slack, WhatsApp, Zoho Mail, Stripe, Xero, Wix and WordPress.
 
 **Will I own what you build?** Yes. Everything is built under your logins, with written SOPs and a handover session. Nothing depends on me to keep running.
 

@@ -459,3 +459,22 @@ section[id] { scroll-margin-top: 90px; }
 .hc-band .hc-choices { gap: .5rem; }
 .hc-band .hc-choice { padding: .75rem 1.1rem; }
 @media (max-width: 640px) { .hc-band .hc-question { min-height: 0; } .hc-band .hc-choices { grid-template-columns: repeat(3, 1fr); } .hc-band .hc-choice { text-align: center; padding: .9rem .3rem; font-size: 1rem; } }
+
+/* tools: services section and case study tags */
+.t-ico { width: 1.15rem; height: 1.15rem; flex: none; fill: none; stroke: var(--blue); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tool-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.tool-tags li, .case-list .tool-tags li { display: inline-flex; align-items: center; gap: 0.4rem; border: 1px solid var(--rule); border-radius: 999px; background: #fff; color: var(--ink); font-size: 0.88rem; font-weight: 600; line-height: 1.3; padding: 0.3rem 0.75rem 0.3rem 0.55rem; }
+.glance .g-tools { grid-column: 1 / -1; }
+.glance .g-tools dd { margin-top: 0.4rem; }
+.t-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem 3.5rem; margin-top: 1.6rem; }
+@media (max-width: 760px) { .t-grid { grid-template-columns: 1fr; } }
+.t-group h3 { display: flex; align-items: center; gap: 0.55rem; margin: 0; padding-bottom: 0.6rem; border-bottom: 2px solid var(--ink); }
+.t-group h3 .t-ico { width: 1.5rem; height: 1.5rem; }
+.t-group ul { list-style: none; margin: 0; padding: 0; }
+.t-group li { display: grid; gap: 0.1rem; padding: 0.75rem 0; border-bottom: 1px solid var(--rule); font-size: 0.97rem; }
+.t-group strong { color: var(--ink); font-size: 1.05rem; }
+.t-cases { font-size: 0.9rem; color: var(--muted); }
+.t-cases a { font-weight: 600; white-space: nowrap; }
+.t-cases a { display: inline-block; margin-right: 0.9rem; }
+.t-note { margin-top: 1.5rem; }
+.t-more { margin-top: 1.2rem; }
