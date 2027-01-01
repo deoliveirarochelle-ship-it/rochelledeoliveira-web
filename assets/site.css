@@ -71,6 +71,8 @@ p { margin: 0 0 1em; max-width: var(--measure); }
   box-shadow: 0 6px 20px -8px rgba(47, 111, 228, 0.45);
 }
 .btn:hover { color: #fff; filter: brightness(1.06); box-shadow: 0 8px 24px -8px rgba(47, 111, 228, 0.6); }
+.btn-outline { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 2px #2f6fe4; }
+.btn-outline:hover { background: #f1f6fe; color: var(--ink); filter: none; box-shadow: inset 0 0 0 2px #2f6fe4; }
 .btn-small { padding: 0.5rem 1rem; font-size: 0.95rem; }
 .link-strong { font-weight: 700; }
 .actions { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-top: 1.6rem; }
@@ -478,3 +480,17 @@ section[id] { scroll-margin-top: 90px; }
 .t-cases a { display: inline-block; margin-right: 0.9rem; }
 .t-note { margin-top: 1.5rem; }
 .t-more { margin-top: 1.2rem; }
+
+/* testimonials */
+.quotes { list-style: none; margin: 1.8rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+.quotes li { background: #fff; border: 1px solid var(--rule); border-radius: 18px; padding: 1.5rem; }
+.quotes figure { margin: 0; height: 100%; display: flex; flex-direction: column; }
+.quotes blockquote { margin: 0 0 1.2rem; }
+.quotes blockquote p { margin: 0; color: var(--ink); font-size: 1.08rem; line-height: 1.55; }
+.quotes blockquote p::before { content: "\201C"; }
+.quotes blockquote p::after { content: "\201D"; }
+.quotes figcaption { margin-top: auto; display: flex; flex-direction: column; font-size: 0.95rem; color: var(--muted); }
+.quotes figcaption strong { color: var(--ink); }
+.quotes.single { grid-template-columns: minmax(0, 780px); }
+.quotes.single blockquote p { font-size: 1.3rem; }
+@media (max-width: 860px) { .quotes, .quotes.single { grid-template-columns: 1fr; } }
